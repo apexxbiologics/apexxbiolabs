@@ -370,25 +370,28 @@ const handlePromoSignup = async (e: React.FormEvent) => {
  
  {/* Black Friday Banner */}
 {bfTimeLeft > 0 && (
-  <div className="relative z-20 mx-auto mb-4 max-w-5xl overflow-hidden rounded-2xl border border-blue-400/40 bg-gradient-to-r from-[#020617] via-[#0c1b30] to-[#020617] px-5 py-3 shadow-[0_0_25px_rgba(59,130,246,0.12)]">
+  <div className="relative z-20 mx-auto mb-4 max-w-5xl overflow-hidden rounded-xl border border-blue-300/25 bg-gradient-to-r from-[#030711] via-[#0c192c] to-[#030711] px-3 py-2.5 sm:px-6 sm:py-3 shadow-[0_0_20px_rgba(59,130,246,0.08)]">
 
-    <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:justify-between">
+    <div className="grid grid-cols-2 items-center gap-x-3 gap-y-2 lg:flex lg:justify-between lg:gap-6">
 
-      {/* Black Friday Headline */}
-      <div className="text-center">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-blue-300">
-          Black Friday • Cyber Monday
+      {/* Sale Headline */}
+      <div className="text-left lg:text-center">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-blue-300 sm:text-[10px]">
+          Black Friday
+          <span className="hidden sm:inline">
+            {" "}• Cyber Monday
+          </span>
         </p>
 
-        <p className="mt-1 bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-4xl font-black leading-none tracking-tight text-transparent">
+        <p className="bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-3xl font-black leading-none tracking-tighter text-transparent sm:text-4xl">
           30% OFF
         </p>
       </div>
 
       {/* Promo Code */}
-      <div className="text-center">
-        <p className="mb-1 text-[9px] uppercase tracking-[0.2em] text-blue-100/70">
-          Use Code at Checkout
+      <div className="justify-self-end text-center lg:justify-self-auto">
+        <p className="mb-1 text-[9px] uppercase tracking-widest text-blue-100/60">
+          Use Code
         </p>
 
         <button
@@ -402,7 +405,7 @@ const handlePromoSignup = async (e: React.FormEvent) => {
               setBfCopied(false);
             }
           }}
-          className="flex items-center justify-center gap-2 rounded-lg border border-blue-400/50 bg-blue-500/10 px-4 py-2 text-sm font-bold tracking-widest text-white transition-all hover:bg-blue-500/20"
+          className="flex items-center justify-center gap-2 rounded-md border border-blue-300/30 bg-white/[0.04] px-3 py-1.5 text-xs font-bold tracking-widest text-blue-100 transition-all hover:bg-white/10 sm:text-sm"
         >
           {bfCopied ? "COPIED!" : "FRIDAY30"}
           <span className="text-blue-300">
@@ -411,9 +414,23 @@ const handlePromoSignup = async (e: React.FormEvent) => {
         </button>
       </div>
 
-      {/* Countdown */}
-      <div className="text-center">
-        <p className="mb-1 text-[9px] uppercase tracking-[0.2em] text-blue-300">
+      {/* Mobile Countdown */}
+      <div className="flex flex-wrap items-center gap-x-1.5 lg:hidden">
+        <span className="text-[9px] uppercase tracking-wider text-blue-300">
+          Ends In
+        </span>
+
+        <span className="whitespace-nowrap text-[11px] font-semibold tabular-nums text-white">
+          {String(bfDays).padStart(2, "0")}d{" "}
+          {String(bfHours).padStart(2, "0")}h{" "}
+          {String(bfMinutes).padStart(2, "0")}m{" "}
+          {String(bfSeconds).padStart(2, "0")}s
+        </span>
+      </div>
+
+      {/* Desktop Countdown */}
+      <div className="hidden text-center lg:block">
+        <p className="mb-1 text-[9px] uppercase tracking-widest text-blue-300">
           Sale Ends In
         </p>
 
@@ -426,13 +443,13 @@ const handlePromoSignup = async (e: React.FormEvent) => {
           ].map((item) => (
             <div
               key={item.label}
-              className="min-w-[35px] rounded-md border border-blue-400/10 bg-white/[0.06] px-2 py-1"
+              className="min-w-[32px] rounded-md border border-blue-300/10 bg-white/[0.05] px-2 py-1"
             >
-              <p className="text-base font-bold leading-tight tabular-nums text-white">
+              <p className="text-sm font-bold leading-tight tabular-nums text-white">
                 {String(item.value).padStart(2, "0")}
               </p>
 
-              <p className="text-[9px] text-blue-300">
+              <p className="text-[8px] text-blue-300">
                 {item.label}
               </p>
             </div>
@@ -440,10 +457,10 @@ const handlePromoSignup = async (e: React.FormEvent) => {
         </div>
       </div>
 
-      {/* Shop Now Button */}
+      {/* Shop Now */}
       <a
         href="/products"
-        className="rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-3 text-[11px] font-bold uppercase tracking-widest text-white transition-all hover:from-blue-500 hover:to-blue-400"
+        className="justify-self-end whitespace-nowrap rounded-md bg-gradient-to-r from-blue-100 to-blue-300 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#081526] transition-all hover:brightness-110 sm:px-5 sm:py-2.5 lg:justify-self-auto"
       >
         Shop Now →
       </a>

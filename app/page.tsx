@@ -370,8 +370,7 @@ const handlePromoSignup = async (e: React.FormEvent) => {
  
  {/* Black Friday Banner */}
 {bfTimeLeft > 0 && (
-  <div className="relative z-20 mx-auto mb-4 max-w-5xl overflow-hidden rounded-xl border border-blue-300/25 bg-gradient-to-r from-[#030711] via-[#0c192c] to-[#030711] px-3 py-2.5 sm:px-6 sm:py-3 shadow-[0_0_20px_rgba(59,130,246,0.08)]">
-
+<div className="relative z-20 mx-auto mb-4 max-w-5xl overflow-hidden rounded-2xl border border-blue-400/30 bg-blue-500/10 backdrop-blur-sm px-3 py-2.5 sm:px-6 sm:py-3">
     <div className="grid grid-cols-2 items-center gap-x-3 gap-y-2 lg:flex lg:justify-between lg:gap-6">
 
       {/* Sale Headline */}

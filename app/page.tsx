@@ -40,6 +40,30 @@ const [promoEmail, setPromoEmail] = useState("");
 const [promoStatus, setPromoStatus] = useState("");
 const [reviews, setReviews] = useState<any[]>([]);
 
+const [bfTimeLeft, setBfTimeLeft] = useState(0);
+const [bfCopied, setBfCopied] = useState(false);
+
+useEffect(() => {
+  const saleEnd = new Date(
+    "2026-11-30T23:59:00-05:00"
+  ).getTime();
+
+  const updateCountdown = () => {
+    setBfTimeLeft(Math.max(0, saleEnd - Date.now()));
+  };
+
+  updateCountdown();
+
+  const timer = setInterval(updateCountdown, 1000);
+
+  return () => clearInterval(timer);
+}, []);
+
+const bfDays = Math.floor(bfTimeLeft / 86400000);
+const bfHours = Math.floor((bfTimeLeft / 3600000) % 24);
+const bfMinutes = Math.floor((bfTimeLeft / 60000) % 60);
+const bfSeconds = Math.floor((bfTimeLeft / 1000) % 60);
+
 // Prevent the homepage from shifting horizontally on mobile browsers.
 useEffect(() => {
   const previousHtmlOverflowX = document.documentElement.style.overflowX;
@@ -343,6 +367,91 @@ const handlePromoSignup = async (e: React.FormEvent) => {
 
 {/* HERO */}
 <section className="relative w-full max-w-full overflow-hidden bg-[#081526] px-4 pb-24 pt-8 sm:px-6">
+ 
+ {/* Black Friday Banner */}
+{bfTimeLeft > 0 && (
+  <div className="relative z-20 mx-auto mb-4 max-w-5xl overflow-hidden rounded-2xl border border-blue-400/40 bg-gradient-to-r from-[#020617] via-[#0c1b30] to-[#020617] px-5 py-3 shadow-[0_0_25px_rgba(59,130,246,0.12)]">
+
+    <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:justify-between">
+
+      {/* Black Friday Headline */}
+      <div className="text-center">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-blue-300">
+          Black Friday • Cyber Monday
+        </p>
+
+        <p className="mt-1 bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-4xl font-black leading-none tracking-tight text-transparent">
+          30% OFF
+        </p>
+      </div>
+
+      {/* Promo Code */}
+      <div className="text-center">
+        <p className="mb-1 text-[9px] uppercase tracking-[0.2em] text-blue-100/70">
+          Use Code at Checkout
+        </p>
+
+        <button
+          type="button"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText("FRIDAY30");
+              setBfCopied(true);
+              setTimeout(() => setBfCopied(false), 2000);
+            } catch {
+              setBfCopied(false);
+            }
+          }}
+          className="flex items-center justify-center gap-2 rounded-lg border border-blue-400/50 bg-blue-500/10 px-4 py-2 text-sm font-bold tracking-widest text-white transition-all hover:bg-blue-500/20"
+        >
+          {bfCopied ? "COPIED!" : "FRIDAY30"}
+          <span className="text-blue-300">
+            {bfCopied ? "✓" : "⧉"}
+          </span>
+        </button>
+      </div>
+
+      {/* Countdown */}
+      <div className="text-center">
+        <p className="mb-1 text-[9px] uppercase tracking-[0.2em] text-blue-300">
+          Sale Ends In
+        </p>
+
+        <div className="flex justify-center gap-1.5">
+          {[
+            { value: bfDays, label: "D" },
+            { value: bfHours, label: "H" },
+            { value: bfMinutes, label: "M" },
+            { value: bfSeconds, label: "S" },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="min-w-[35px] rounded-md border border-blue-400/10 bg-white/[0.06] px-2 py-1"
+            >
+              <p className="text-base font-bold leading-tight tabular-nums text-white">
+                {String(item.value).padStart(2, "0")}
+              </p>
+
+              <p className="text-[9px] text-blue-300">
+                {item.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Shop Now Button */}
+      <a
+        href="/products"
+        className="rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-3 text-[11px] font-bold uppercase tracking-widest text-white transition-all hover:from-blue-500 hover:to-blue-400"
+      >
+        Shop Now →
+      </a>
+
+    </div>
+  </div>
+)}
+
   {/* Free Shipping Banner */}
   <div className="relative z-20 mb-4 rounded-full border border-blue-400/30 bg-blue-500/10 px-6 py-4 text-center backdrop-blur-sm max-w-5xl mx-auto">
     <p className="text-blue-100 font-bold uppercase tracking-[0.25em] text-xs md:text-sm">

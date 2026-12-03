@@ -220,6 +220,48 @@ const products: Product[] = [
     image: "/images/pt141.png",
     href: "/products/pt141",
   },
+  {
+    name: "MITO-X2",
+    desc: "600mg Research Blend",
+    category: "Cellular Research",
+    image: "/images/mitox2.png",
+    href: "/products/mitox2",
+  },
+  {
+    name: "KLOW-X",
+    desc: "100mg Research Blend",
+    category: "Tissue Repair Research",
+    image: "/images/klowx.png",
+    href: "/products/klowx",
+  },
+  {
+    name: "MIC Lipo-C + B-12",
+    desc: "10mg Research Blend",
+    category: "Metabolic Research",
+    image: "/images/mic.png",
+    href: "/products/mic",
+  },
+  {
+    name: "Cartalax",
+    desc: "20mg Research Peptide",
+    category: "Tissue Repair Research",
+    image: "/images/cartalax.png",
+    href: "/products/cartalax",
+  },
+  {
+    name: "Epithalon",
+    desc: "10mg Research Peptide",
+    category: "Circadian Research",
+    image: "/images/epithalon.png",
+    href: "/products/epithalon",
+  },
+  {
+    name: "B12",
+    desc: "10mg Research Compound",
+    category: "Cellular Research",
+    image: "/images/b12.png",
+    href: "/products/b12",
+  },
 ];
 
 const categories = [
@@ -252,37 +294,15 @@ function catalogMatchesStoreProduct(
   catalogProduct: Product,
   storeProduct: StoreProduct
 ) {
+  const stripSize = (value: string) =>
+    value.replace(/\s*\d+(?:\.\d+)?\s*(?:mg|mcg|ml|g)\s*$/i, "");
   const catalogName = normalizeProductName(catalogProduct.name);
-  const storeName = normalizeProductName(storeProduct.name || "");
+  const storeName = normalizeProductName(stripSize(storeProduct.name || ""));
+  const hrefSlug = normalizeProductName(catalogProduct.href.split("/").pop() || "");
+  const dbSlug = normalizeProductName(stripSize(String(storeProduct.slug || "").replace(/[-_]/g, " ")));
 
-  if (!catalogName || !storeName) return false;
-
-  if (
-    catalogName === storeName ||
-    catalogName.includes(storeName) ||
-    storeName.includes(catalogName)
-  ) {
-    return true;
-  }
-
-  const hrefSlug = catalogProduct.href
-    .split("/")
-    .filter(Boolean)
-    .pop()
-    ?.toLowerCase()
-    .replace(/[^a-z0-9]+/g, "");
-
-  const dbSlug = String(storeProduct.slug || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "");
-
-  return Boolean(
-    hrefSlug &&
-      dbSlug &&
-      (dbSlug === hrefSlug ||
-        dbSlug.startsWith(hrefSlug) ||
-        hrefSlug.startsWith(dbSlug))
-  );
+  if (dbSlug && hrefSlug === dbSlug) return true;
+  return Boolean(catalogName && catalogName === storeName);
 }
 
 export default function ProductsPage() {
@@ -366,7 +386,7 @@ export default function ProductsPage() {
 
   const getFlashSalePricing = (catalogProduct: Product) => {
     const matchingStoreProducts = storeProducts.filter((storeProduct) =>
-      catalogMatchesStoreProduct(catalogProduct, storeProduct)
+      storeProduct.active !== false && catalogMatchesStoreProduct(catalogProduct, storeProduct)
     );
 
     const activePrices = flashSales

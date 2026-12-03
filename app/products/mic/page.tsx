@@ -880,13 +880,24 @@ export default function MicPage() {
           </p>
 
           <h2 className="text-3xl font-black text-white mb-6">
-            Related Research Materials
+            Frequently Researched Together
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
             {[
-              { name: "Research Catalog", href: "/products", image: "/images/micblue.png", text: "Browse the laboratory research catalog." },
+              {
+                name: "B12 10mg",
+                href: "/products/b12",
+                image: "/images/b12blue.png",
+                text: "Studied in laboratory research involving cobalamin-dependent enzymatic reactions and cellular metabolism.",
+              },
+              {
+                name: "NAD+",
+                href: "/products/nad",
+                image: "/images/nadblue.png",
+                text: "Research involving cellular redox reactions, coenzyme activity, and metabolic pathways.",
+              },
             ].map((item) => (
               <a
                 key={item.name}

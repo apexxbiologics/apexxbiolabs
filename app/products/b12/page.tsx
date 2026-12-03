@@ -875,13 +875,24 @@ export default function B12Page() {
           </p>
 
           <h2 className="text-3xl font-black text-white mb-6">
-            Related Research Materials
+            Frequently Researched Together
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
             {[
-              { name: "Research Catalog", href: "/products", image: "/images/b12blue.png", text: "Browse the laboratory research catalog." },
+              {
+                name: "MIC Lipo-C + B-12 10mg",
+                href: "/products/mic",
+                image: "/images/micblue.png",
+                text: "A research blend containing vitamin B12.",
+              },
+              {
+                name: "NAD+",
+                href: "/products/nad",
+                image: "/images/nadblue.png",
+                text: "Research involving cellular redox reactions, coenzyme activity, and metabolic pathways.",
+              },
             ].map((item) => (
               <a
                 key={item.name}

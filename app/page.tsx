@@ -98,6 +98,7 @@ const products = [
   { name: "APX-3", href: "/products/apx3" },
   { name: "APX-2", href: "/products/apx2" },
   { name: "MITO-X", href: "/products/mitox" },
+  { name: "MITO-X2", href: "/products/mitox2" },
   { name: "NEURO-X", href: "/products/neurox" },
   { name: "Glutathione", href: "/products/glutathione" },
   { name: "SS-31", href: "/products/ss31" },
@@ -106,6 +107,7 @@ const products = [
   { name: "KPV", href: "/products/kpv" },
   { name: "GHK-Cu", href: "/products/ghkcu" },
   { name: "Pinealon", href: "/products/pinealon" },
+  { name: "Epithalon", href: "/products/epithalon" },
   { name: "Selank", href: "/products/selank" },
   { name: "Semax", href: "/products/semax" },
   { name: "MOTS-C", href: "/products/motsc" },
@@ -115,11 +117,15 @@ const products = [
   { name: "CJC/IPA Without DAC", href: "/products/cjcipa" },
   { name: "Tesamorelin", href: "/products/tesamorelin" },
   { name: "NAD+", href: "/products/nad" },
+  { name: "MIC Lipo-C + B-12", href: "/products/mic" },
+  { name: "B12", href: "/products/b12" },
   { name: "5-Amino-1MQ", href: "/products/5amino1mq" },
   { name: "AOD-9604", href: "/products/aod9604" },
   { name: "Kisspeptin-10", href: "/products/kisspeptin10" },
   { name: "PT-141", href: "/products/pt141" },
   { name: "KLOW", href: "/products/klow" },
+  { name: "KLOW-X", href: "/products/klowx" },
+  { name: "Cartalax", href: "/products/cartalax" },
   { name: "Wolverine", href: "/products/wolverine" },
 ];
 
@@ -683,6 +689,18 @@ Receive a Complimentary Gift With Any 8 Vials
             image: "/images/klow.png",
             href: "/products/klow",
           },
+          {
+            name: "KLOW-X",
+            desc: "100mg Research Blend",
+            image: "/images/klowx.png",
+            href: "/products/klowx",
+          },
+          {
+            name: "Cartalax",
+            desc: "20mg Research Peptide",
+            image: "/images/cartalax.png",
+            href: "/products/cartalax",
+          },
                     {
             name: "Glutathione",
             desc: "1500mg Research Compound",
@@ -719,11 +737,29 @@ Receive a Complimentary Gift With Any 8 Vials
             image: "/images/mitox120.png",
             href: "/products/mitox",
           },
+          {
+            name: "MITO-X2",
+            desc: "600mg Research Blend",
+            image: "/images/mitox2.png",
+            href: "/products/mitox2",
+          },
                     {
             name: "NAD+",
             desc: "1000mg Research Compound",
             image: "/images/nad.png",
             href: "/products/nad",
+          },
+          {
+            name: "MIC Lipo-C + B-12",
+            desc: "10mg Research Blend",
+            image: "/images/mic.png",
+            href: "/products/mic",
+          },
+          {
+            name: "B12",
+            desc: "10mg Research Compound",
+            image: "/images/b12.png",
+            href: "/products/b12",
           },
                     {
             name: "MOTS-C",
@@ -784,6 +820,12 @@ Receive a Complimentary Gift With Any 8 Vials
             desc: "10mg Research Peptide",
             image: "/images/pinealon.PNG",
             href: "/products/pinealon",
+          },
+          {
+            name: "Epithalon",
+            desc: "10mg Research Peptide",
+            image: "/images/epithalon.png",
+            href: "/products/epithalon",
           },
           {
             name: "PE-22-28",

@@ -1,58 +1,58 @@
 
 "use client";
 
+import { useState } from "react";
 import {
   FlaskConical,
   ShieldCheck,
   ClipboardCheck,
-  Microscope,
-  FileText,
-  Clock,
-  ArrowLeft,
 } from "lucide-react";
 
-/* =========================================================
-   PRODUCT
-========================================================= */
-
-const product = {
-  id: "mitox2",
-  name: "MITO-X 2.0",
-  strength: "600 mg",
-  image: "/images/mitox2blue.png",
-  path: "/products/mitox2",
-};
-
-/* =========================================================
-   BLEND COMPOSITION
-========================================================= */
-
-const composition = [
-  {
-    name: "NAD+",
-    amount: "500 mg",
-    fullName: "Nicotinamide Adenine Dinucleotide",
-    percentage: 83.33,
-  },
-  {
-    name: "MOTS-C",
-    amount: "50 mg",
-    fullName: "Mitochondrial-Derived Peptide",
-    percentage: 8.33,
-  },
-  {
-    name: "5-Amino-1MQ",
-    amount: "50 mg",
-    fullName: "5-Amino-1-Methylquinolinium",
-    percentage: 8.33,
-  },
-];
-
-/* =========================================================
-   PAGE
-========================================================= */
-
 export default function MitoX2Page() {
+  const [showPreviousCoa, setShowPreviousCoa] =
+    useState(false);
+
+  // =========================================================
+  // PRODUCT INFORMATION
+  // =========================================================
+
+  const product = {
+    id: "mitox2",
+    name: "MITO-X 2.0",
+    image: "/images/mitox2blue.png",
+    path: "/products/mitox2",
+    size: "600mg",
+  };
+
+  // =========================================================
+  // BLEND COMPOSITION
+  // =========================================================
+
+  const composition = [
+    {
+      name: "NAD+",
+      amount: "500mg",
+    },
+    {
+      name: "MOTS-c",
+      amount: "50mg",
+    },
+    {
+      name: "5-Amino-1MQ",
+      amount: "50mg",
+    },
+  ];
+
+  // =========================================================
+  // CERTIFICATES OF ANALYSIS
+  // =========================================================
+
+  const coaStatus = "Pending";
+
+  // =========================================================
+  // PAGE
+  // =========================================================
+
   return (
     <main className="min-h-screen bg-[#081526] text-white overflow-hidden">
 
@@ -61,167 +61,161 @@ export default function MitoX2Page() {
       ===================================================== */}
 
       <section className="relative px-5 md:px-10 py-10 md:py-14 overflow-hidden">
-
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.10),transparent_55%)]" />
 
         <div className="relative z-10 max-w-7xl mx-auto">
-
-          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 lg:gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 items-start">
 
             {/* PRODUCT IMAGE */}
 
             <div className="flex items-center justify-center">
-
-              <div className="relative w-full max-w-[520px] aspect-square rounded-[32px] md:rounded-[42px] overflow-hidden border border-blue-400/10 bg-white/[0.03] shadow-[0_0_30px_rgba(96,165,250,0.15)]">
+              <div className="relative w-full max-w-[520px] aspect-square rounded-[42px] overflow-hidden border border-blue-400/10 bg-white/[0.03] shadow-[0_0_30px_rgba(96,165,250,0.15)]">
 
                 <img
                   src={product.image}
-                  alt={`${product.name} ${product.strength}`}
+                  alt={product.name}
                   className="w-full h-full object-cover"
                 />
 
               </div>
-
             </div>
 
-            {/* PRODUCT INFORMATION */}
+            {/* PRODUCT CARD */}
 
-            <div className="rounded-[28px] md:rounded-[32px] border border-white/10 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8">
+            <div className="rounded-[32px] border border-white/10 bg-white/[0.04] backdrop-blur-sm p-6 md:p-8">
 
               <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-3">
-                Laboratory Research Blend
+                Research Blend
               </p>
 
-              <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
-                {product.name}
-              </h1>
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-3">
+
+                <h1 className="text-4xl md:text-5xl font-black text-white">
+                  {product.name}
+                </h1>
+
+              </div>
 
               <p className="text-white/60 leading-relaxed mb-5">
-                A three-component laboratory research blend
-                containing NAD+, MOTS-C, and 5-Amino-1MQ,
-                with a combined nominal content of 600 mg.
-                Intended strictly for laboratory research
-                and analytical applications.
+                MITO-X 2.0 is a research blend containing NAD+,
+                MOTS-c, and 5-Amino-1MQ. These individual
+                compounds are studied in laboratory models
+                involving mitochondrial-derived signaling,
+                cellular redox processes, metabolic pathways,
+                and NNMT-associated biochemical mechanisms.
+                Analytical verification of the combined
+                formulation is pending.
               </p>
 
               {/* PRODUCT BADGES */}
 
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-
-                <span className="rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A5D8FF]">
-                  600 mg
-                </span>
+              <div className="flex flex-wrap items-center gap-3 mb-5">
 
                 <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-bold uppercase tracking-widest">
-                  3 Components
+                  {product.size}
                 </span>
 
-                <span className="rounded-full border border-yellow-400/20 bg-yellow-400/10 px-4 py-2 text-xs font-semibold text-yellow-200">
+                <span className="rounded-full border border-blue-300/25 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[#A5D8FF]">
+                  Research Blend
+                </span>
+
+                <span className="text-yellow-300 text-sm font-semibold">
                   COA Pending
                 </span>
 
               </div>
 
-              <div className="h-px bg-white/10 mb-6" />
+              <div className="h-px bg-white/10 mb-5" />
 
-              {/* BLEND COMPOSITION */}
+              {/* =================================================
+                  BLEND COMPOSITION
+              ================================================= */}
 
-              <p className="uppercase tracking-[0.25em] text-[#A5D8FF] text-xs mb-4">
-                Blend Composition
-              </p>
+              <div className="mb-5">
 
-              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-4 mb-3">
 
-                {composition.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4"
-                  >
+                  <p className="uppercase tracking-widest text-white/45 text-xs">
+                    Blend Composition
+                  </p>
 
-                    <div className="min-w-0">
+                  <p className="text-[#A5D8FF] text-xs font-semibold">
+                    600mg Total
+                  </p>
 
-                      <h3 className="text-white font-bold text-base">
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+
+                  {composition.map((item) => (
+
+                    <div
+                      key={item.name}
+                      className="relative min-h-[92px] rounded-[18px] border border-white/10 bg-white/[0.025] px-2 py-3 flex flex-col items-center justify-center"
+                    >
+
+                      <p className="font-black text-white text-sm">
                         {item.name}
-                      </h3>
+                      </p>
 
-                      <p className="text-white/40 text-xs mt-1">
-                        {item.fullName}
+                      <p className="text-[#A5D8FF] font-semibold text-sm mt-1">
+                        {item.amount}
+                      </p>
+
+                      <p className="text-[9px] uppercase tracking-[0.14em] text-white/40 mt-1">
+                        Nominal Content
                       </p>
 
                     </div>
 
-                    <p className="shrink-0 text-[#A5D8FF] font-black text-lg">
-                      {item.amount}
-                    </p>
+                  ))}
 
-                  </div>
-                ))}
+                </div>
 
               </div>
 
-              {/* TOTAL CONTENT */}
+              {/* DOCUMENTATION STATUS */}
 
-              <div className="flex items-center justify-between mt-5 pt-5 border-t border-white/10">
-
-                <p className="uppercase tracking-widest text-white/50 text-xs">
-                  Total Nominal Content
-                </p>
-
-                <p className="text-2xl font-black text-white">
-                  600 mg
-                </p>
-
-              </div>
-
-              {/* COMPOSITION BAR */}
-
-              <div className="flex h-2 rounded-full overflow-hidden gap-1 mt-5">
-
-                <div className="w-[83.33%] bg-blue-400 rounded-full" />
-
-                <div className="w-[8.33%] bg-blue-200 rounded-full" />
-
-                <div className="w-[8.33%] bg-white/70 rounded-full" />
-
-              </div>
-
-              {/* DOCUMENTATION NOTICE */}
-
-              <div className="rounded-xl border border-blue-400/20 bg-blue-500/10 px-4 py-3 mt-6">
+              <div className="rounded-xl border border-blue-400/20 bg-blue-500/10 px-4 py-3 mb-5">
 
                 <p className="text-center text-blue-100 text-xs font-semibold uppercase tracking-wider">
-                  Analytical Documentation Pending
+                  Certificate of Analysis Pending
                 </p>
 
               </div>
 
+              {/* COA LINK */}
+
               <a
-                href="#certificate"
-                className="block text-center mt-5 text-xs uppercase tracking-widest text-[#A5D8FF] hover:text-white transition-all"
+                href="#certificate-of-analysis"
+                className="block text-center mt-4 text-xs uppercase tracking-widest text-[#A5D8FF] hover:text-white transition-all"
               >
-                View Documentation Status ↓
+                View Certificate of Analysis Status →
               </a>
 
             </div>
-
           </div>
-
         </div>
-
       </section>
 
       {/* =====================================================
           CERTIFICATE OF ANALYSIS
+          LATEST + PREVIOUS HISTORY
+          MATCHING ORIGINAL MITO-X DESIGN
       ===================================================== */}
 
       <section
-        id="certificate"
-        className="px-5 md:px-10 pb-10 scroll-mt-24"
+        id="certificate-of-analysis"
+        className="px-6 md:px-10 pb-12 scroll-mt-24"
       >
 
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
 
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+          {/* =================================================
+              LATEST MITO-X 2.0 COA
+          ================================================= */}
+
+          <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
 
             <div>
 
@@ -229,99 +223,120 @@ export default function MitoX2Page() {
                 Analytical Documentation
               </p>
 
-              <h2 className="text-2xl font-black text-white mb-3">
-                Certificate of Analysis
-              </h2>
+              <h3 className="text-2xl font-black text-white mb-4">
+                Latest Certificate of Analysis
+              </h3>
 
-              <p className="text-white/55 text-sm leading-relaxed max-w-2xl">
+              <div className="flex flex-wrap gap-2">
+
+                <span className="px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/20 text-yellow-300 text-sm font-semibold">
+                  Testing Pending
+                </span>
+
+                <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+                  600mg Nominal Content
+                </span>
+
+                <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+                  NAD+: 500mg
+                </span>
+
+                <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+                  MOTS-c: 50mg
+                </span>
+
+                <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+                  5-Amino-1MQ: 50mg
+                </span>
+
+              </div>
+
+              <p className="text-white/50 text-sm leading-relaxed mt-4">
                 The Certificate of Analysis for MITO-X 2.0
-                is currently pending. Analytical documentation
-                will be published once laboratory testing
-                is completed and the results are available.
+                is currently pending. The amounts listed
+                above represent nominal formulation content,
+                not independently measured analytical results.
+                Verified laboratory documentation will be
+                published when available.
               </p>
 
             </div>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-yellow-400/15 bg-yellow-400/[0.06] px-5 py-4">
+            <div className="md:text-right">
 
-              <Clock
-                size={22}
-                className="text-yellow-200"
-              />
+              <p className="text-4xl font-black text-[#A5D8FF]">
+                {coaStatus}
+              </p>
 
-              <div>
+              <p className="uppercase tracking-widest text-white/40 text-xs">
+                Analytical Results
+              </p>
 
-                <p className="text-yellow-200 font-bold text-sm">
-                  Testing Pending
-                </p>
-
-                <p className="text-white/40 text-xs mt-1">
-                  COA not yet available
-                </p>
-
-              </div>
+              <span className="inline-flex mt-3 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-white/40 text-sm font-semibold">
+                COA Not Yet Available
+              </span>
 
             </div>
 
           </div>
 
-        </div>
+          {/* =================================================
+              COA HISTORY — EXPANDABLE
+          ================================================= */}
 
-      </section>
+          <div className="mt-6 border-t border-white/10 pt-5">
 
-      {/* =====================================================
-          PRODUCT SPECIFICATIONS
-      ===================================================== */}
+            <button
+              type="button"
+              aria-expanded={showPreviousCoa}
+              onClick={() =>
+                setShowPreviousCoa((prev) => !prev)
+              }
+              className="w-full rounded-full border border-white/10 bg-white/[0.04] py-3 text-xs uppercase tracking-widest text-white/80 hover:border-blue-400/50 hover:bg-white/[0.07] transition-all"
+            >
 
-      <section className="px-5 md:px-10 pb-10">
+              {showPreviousCoa
+                ? "Hide Previous COAs"
+                : "View Previous COAs"}
 
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+            </button>
 
-          <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-3">
-            Product Specifications
-          </p>
+            {showPreviousCoa && (
 
-          <h2 className="text-2xl md:text-3xl font-black text-white mb-6">
-            Technical Information
-          </h2>
+              <div className="mt-5 space-y-4">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {/* ===========================================
+                    PREVIOUS MITO-X 2.0 COAs
+                =========================================== */}
 
-            {[
-              {
-                label: "Product Name",
-                value: "MITO-X 2.0",
-              },
-              {
-                label: "Nominal Content",
-                value: "600 mg",
-              },
-              {
-                label: "Form",
-                value: "Lyophilized Blend",
-              },
-              {
-                label: "Analytical Status",
-                value: "Pending",
-              },
-            ].map((item) => (
+                <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
 
-              <div
-                key={item.label}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-              >
+                  <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
 
-                <p className="uppercase tracking-widest text-white/40 text-[10px] mb-2">
-                  {item.label}
-                </p>
+                    <div>
 
-                <p className="text-white font-bold text-lg">
-                  {item.value}
-                </p>
+                      <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
+                        Certificate History
+                      </p>
+
+                      <h3 className="text-xl font-black text-white mb-4">
+                        Previous Certificates of Analysis
+                      </h3>
+
+                      <p className="text-white/50 text-sm">
+                        No previous MITO-X 2.0 certificates
+                        are currently available.
+                      </p>
+
+                    </div>
+
+                  </div>
+
+                </div>
 
               </div>
 
-            ))}
+            )}
 
           </div>
 
@@ -330,44 +345,44 @@ export default function MitoX2Page() {
       </section>
 
       {/* =====================================================
-          QUALITY AND DOCUMENTATION
+          QUALITY
       ===================================================== */}
 
-      <section className="px-5 md:px-10 pb-10">
+      <section className="px-6 md:px-10 pb-10">
 
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6 md:p-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-7 grid grid-cols-1 md:grid-cols-4 gap-6">
 
           {[
             {
               Icon: FlaskConical,
               title: "Research Use Only",
-              description:
-                "Intended strictly for laboratory research.",
-            },
-            {
-              Icon: Microscope,
-              title: "Three Components",
-              description:
-                "NAD+, MOTS-C, and 5-Amino-1MQ.",
-            },
-            {
-              Icon: ClipboardCheck,
-              title: "COA Pending",
-              description:
-                "Analytical results are not yet available.",
+              text:
+                "Strictly for laboratory research.",
             },
             {
               Icon: ShieldCheck,
-              title: "Documentation",
-              description:
-                "Verified results will be published when available.",
+              title: "Testing Pending",
+              text:
+                "Independent analytical results are not yet available.",
             },
-          ].map(({ Icon, title, description }) => (
+            {
+              Icon: ClipboardCheck,
+              title: "Batch Documentation",
+              text:
+                "Lot-specific analytical documentation is pending.",
+            },
+            {
+              Icon: ShieldCheck,
+              title: "600mg Blend",
+              text:
+                "Three research compounds with a combined nominal content of 600mg.",
+            },
+          ].map(({ Icon, title, text }) => (
 
             <div key={title} className="flex gap-4">
 
               <Icon
-                className="text-[#A5D8FF] shrink-0"
+                className="text-[#A5D8FF]"
                 size={28}
               />
 
@@ -378,7 +393,7 @@ export default function MitoX2Page() {
                 </h3>
 
                 <p className="text-white/50 text-sm mt-1">
-                  {description}
+                  {text}
                 </p>
 
               </div>
@@ -395,69 +410,62 @@ export default function MitoX2Page() {
           RESEARCH PROFILE
       ===================================================== */}
 
-      <section className="px-5 md:px-10 pb-12">
+      <section className="px-6 md:px-10 pb-14">
 
-        <div className="max-w-7xl mx-auto rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <div className="max-w-7xl mx-auto rounded-[32px] border border-white/10 bg-white/[0.04] p-8">
 
           <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-3">
             Research Profile
           </p>
 
-          <h2 className="text-2xl md:text-3xl font-black text-white mb-4">
+          <h2 className="text-3xl font-black text-white mb-4">
             MITO-X 2.0 Research Overview
           </h2>
 
           <p className="text-white/65 leading-relaxed max-w-4xl mb-7">
-            MITO-X 2.0 contains three distinct research
-            compounds associated with different areas
-            of biochemical investigation. The properties
-            of the individual compounds do not establish
-            the safety, efficacy, stability, or biological
-            activity of the combined formulation.
+            MITO-X 2.0 contains NAD+, MOTS-c, and
+            5-Amino-1MQ, compounds studied individually
+            in laboratory research models involving
+            mitochondrial signaling, cellular redox
+            reactions, metabolic regulation, and
+            NNMT-associated biochemical pathways.
+            Research findings concerning the individual
+            compounds do not establish the properties,
+            safety, or efficacy of the combined formulation.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
 
             {[
-              {
-                title: "NAD+",
-                subtitle: "500 mg",
-                description:
-                  "A cellular coenzyme involved in oxidation-reduction reactions and biochemical energy metabolism.",
-              },
-              {
-                title: "MOTS-C",
-                subtitle: "50 mg",
-                description:
-                  "A mitochondrial-derived peptide investigated in experimental studies of cellular signaling and metabolic regulation.",
-              },
-              {
-                title: "5-Amino-1MQ",
-                subtitle: "50 mg",
-                description:
-                  "An experimental small molecule investigated for its interaction with nicotinamide N-methyltransferase (NNMT).",
-              },
-            ].map((item) => (
+              [
+                "NAD+ Research",
+                "Studied in cellular redox reactions, coenzyme activity, and metabolic pathways.",
+              ],
+              [
+                "MOTS-c Research",
+                "Evaluated in laboratory models involving mitochondrial-derived signaling and metabolic regulation.",
+              ],
+              [
+                "5-Amino-1MQ Research",
+                "Investigated in experimental models involving NNMT-associated biochemical pathways.",
+              ],
+              [
+                "Storage",
+                "Follow the manufacturer's verified storage instructions. Product-specific stability data have not been established here.",
+              ],
+            ].map(([title, text]) => (
 
               <div
-                key={item.title}
+                key={title}
                 className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
               >
 
-                <div className="flex items-center justify-between gap-3 mb-3">
-
-                  <h3 className="text-white font-bold">
-                    {item.title}
-                  </h3>
-
-                  <span className="text-[#A5D8FF] text-xs font-semibold">
-                    {item.subtitle}
-                  </span>
-
-                </div>
+                <h3 className="text-white font-bold mb-2">
+                  {title}
+                </h3>
 
                 <p className="text-white/55 text-sm leading-relaxed">
-                  {item.description}
+                  {text}
                 </p>
 
               </div>
@@ -471,84 +479,129 @@ export default function MitoX2Page() {
       </section>
 
       {/* =====================================================
-          RESEARCH USE NOTICE
+          INDIVIDUAL BLEND COMPONENTS
       ===================================================== */}
 
-      <section className="px-5 md:px-10 pb-10">
-
-        <div className="max-w-7xl mx-auto rounded-[26px] border border-white/10 bg-white/[0.04] p-6">
-
-          <div className="flex items-center gap-3 mb-3">
-
-            <FileText
-              size={20}
-              className="text-[#A5D8FF]"
-            />
-
-            <h3 className="text-[#A5D8FF] font-bold uppercase tracking-[0.25em] text-xs">
-              Research Use Notice
-            </h3>
-
-          </div>
-
-          <p className="text-white/55 text-sm leading-relaxed">
-            This material is intended strictly for lawful
-            laboratory research purposes. It is not intended
-            for human or veterinary consumption, medical use,
-            diagnosis, treatment, cure, or prevention of disease.
-            No dosing instructions, medical recommendations,
-            or guidance regarding human use are provided.
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* =====================================================
-          FDA DISCLAIMER
-      ===================================================== */}
-
-      <section className="px-5 md:px-10 pb-10">
-
-        <div className="max-w-7xl mx-auto rounded-[26px] border border-white/10 bg-white/[0.04] p-6">
-
-          <h3 className="text-[#A5D8FF] font-bold uppercase tracking-[0.25em] text-xs mb-3">
-            FDA Disclaimer
-          </h3>
-
-          <p className="text-white/55 text-sm leading-relaxed">
-            These statements have not been evaluated by
-            the U.S. Food and Drug Administration.
-            This material is not intended to diagnose,
-            treat, cure, or prevent any disease.
-          </p>
-
-        </div>
-
-      </section>
-
-      {/* =====================================================
-          BACK NAVIGATION
-      ===================================================== */}
-
-      <section className="px-5 md:px-10 pb-14">
+      <section className="px-6 md:px-10 pb-14">
 
         <div className="max-w-7xl mx-auto">
 
-          <a
-            href="/products"
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white/70 hover:text-white hover:border-blue-400/40 transition-all"
-          >
+          <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
+            Blend Composition
+          </p>
 
-            <ArrowLeft size={15} />
+          <h2 className="text-3xl font-black text-white mb-6">
+            Individual Research Compounds
+          </h2>
 
-            Back to Products
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
 
-          </a>
+            {[
+              {
+                name: "NAD+",
+                amount: "500mg",
+                image: "/images/nadblue.png",
+                text:
+                  "Research involving cellular redox reactions, coenzyme activity, and metabolic pathways.",
+              },
+              {
+                name: "MOTS-c",
+                amount: "50mg",
+                image: "/images/motscblue.png",
+                text:
+                  "Studied in laboratory models involving mitochondrial-derived signaling and metabolic regulation.",
+              },
+              {
+                name: "5-Amino-1MQ",
+                amount: "50mg",
+                image: "/images/5amino1mqblue.png",
+                text:
+                  "Investigated in research involving NNMT-associated biochemical pathways.",
+              },
+            ].map((item) => (
+
+              <div
+                key={item.name}
+                className="group rounded-[26px] border border-white/10 bg-white/[0.04] p-4"
+              >
+
+                <div className="rounded-[22px] overflow-hidden mb-4 bg-[#93C5FD] h-[200px]">
+
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-full object-contain p-4"
+                  />
+
+                </div>
+
+                <div className="flex items-center justify-between gap-3 mb-2">
+
+                  <h3 className="text-xl font-black text-white">
+                    {item.name}
+                  </h3>
+
+                  <span className="rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-[#A5D8FF] text-xs font-bold">
+                    {item.amount}
+                  </span>
+
+                </div>
+
+                <p className="text-white/55 text-sm leading-relaxed">
+                  {item.text}
+                </p>
+
+                <span className="inline-block mt-3 text-white/40 text-xs uppercase tracking-widest">
+                  Nominal Formulation Content
+                </span>
+
+              </div>
+
+            ))}
+
+          </div>
 
         </div>
 
       </section>
+
+      {/* =====================================================
+          DISCLAIMERS
+      ===================================================== */}
+
+      {[
+        {
+          title: "FDA Disclaimer",
+          text:
+            "These statements have not been evaluated by the U.S. Food and Drug Administration. This material is not intended to diagnose, treat, cure, or prevent any disease. It is intended strictly for lawful laboratory research use only and is not for human or veterinary consumption.",
+        },
+        {
+          title: "Research Use Notice",
+          text:
+            "This material is intended solely for lawful laboratory research purposes and is not intended for human consumption, veterinary use, medical use, diagnosis, treatment, cure, or prevention of disease. Apexx Biolabs does not provide dosing instructions, treatment recommendations, medical advice, or guidance regarding human use.",
+        },
+      ].map((section) => (
+
+        <section
+          key={section.title}
+          className="px-6 md:px-10 pb-10"
+        >
+
+          <div className="max-w-7xl mx-auto rounded-[26px] border border-white/10 bg-white/[0.04] p-6">
+
+            <h3 className="text-[#A5D8FF] font-bold uppercase tracking-[0.25em] text-xs mb-3">
+              {section.title}
+            </h3>
+
+            <p className="text-white/55 text-sm leading-relaxed">
+              {section.text}
+            </p>
+
+          </div>
+
+        </section>
+
+      ))}
 
     </main>
   );

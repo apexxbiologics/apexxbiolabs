@@ -875,13 +875,18 @@ export default function CartalaxPage() {
           </p>
 
           <h2 className="text-3xl font-black text-white mb-6">
-            Related Research Materials
+            Frequently Researched Together
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
 
             {[
-              { name: "Research Catalog", href: "/products", image: "/images/cartalaxblue.png", text: "Browse the laboratory research catalog." },
+              {
+                name: "KLOW-X 100mg",
+                href: "/products/klowx",
+                image: "/images/klowxblue.png",
+                text: "A research blend containing Cartalax alongside GHK-Cu, BPC-157, TB-500, and KPV.",
+              },
             ].map((item) => (
               <a
                 key={item.name}

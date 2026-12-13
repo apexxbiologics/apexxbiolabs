@@ -644,7 +644,7 @@ export default function EpithalonPage() {
               </div>
 
 <a
-  href="/images/coas/epithalon12-9-26.webp"
+  href="/images/coas/epithalon12-9-26.pdf"
   target="_blank"
   rel="noopener noreferrer"
   className="block text-center mt-4 text-xs uppercase tracking-widest text-[#A5D8FF] hover:text-white transition-all"

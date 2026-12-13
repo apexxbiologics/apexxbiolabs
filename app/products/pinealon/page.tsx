@@ -871,113 +871,182 @@ export default function PinealonPage() {
                 </a>
               </div>
 
-              <div className="block text-center mt-4 text-xs uppercase tracking-widest text-white/35">
-                COA Coming Soon
-              </div>
+<a
+  href="/images/coas/pinealon12-9-26.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="block text-center mt-4 text-xs uppercase tracking-widest text-[#A5D8FF] hover:text-white transition-all"
+>
+  View Certificate of Analysis →
+</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* COA SUMMARY */}
-      <section className="px-6 md:px-10 pb-12">
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
-          <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
-            <div>
-              <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
-                Quality Verification
-              </p>
+{/* =====================================================
+    CERTIFICATE OF ANALYSIS
+===================================================== */}
 
-              <h3 className="text-2xl font-black text-white mb-4">
-                Certificate of
-                Analysis
-              </h3>
+<section className="px-6 md:px-10 pb-12">
 
-              <div className="flex flex-wrap gap-2">
-                <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm font-semibold">
-                  Testing Pending
-                </span>
+  <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
 
-                <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm">
-                  10mg
-                </span>
+    {/* LATEST COA */}
 
-                <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm">
-                  Pinealon
-                </span>
-              </div>
-            </div>
+    <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
 
-            <div className="md:text-right">
-              <p className="uppercase tracking-widest text-white/40 text-xs">
-                Laboratory
-                Verification
-              </p>
+      <div>
 
-              <button
-                type="button"
-                disabled
-                className="inline-flex mt-3 cursor-not-allowed rounded-full border border-white/10 bg-white/[0.03] px-5 py-2.5 text-white/40 text-sm font-semibold"
-              >
-                COA Coming Soon
-              </button>
-            </div>
-          </div>
+        <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
+          Freedom Diagnostics
+        </p>
+
+        <h3 className="text-2xl font-black text-white mb-4">
+          Latest Certificate of Analysis
+        </h3>
+
+        <div className="flex flex-wrap gap-2">
+
+          <span className="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
+            ✓ Identity Confirmed
+          </span>
+
+          <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+            99.70% Purity
+          </span>
+
+          <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+            11.12 mg Measured Content
+          </span>
+
+          <span className="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
+            PCR: Target DNA Not Detected
+          </span>
+
+          <span className="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
+            Fentanyl Screen: None Detected
+          </span>
+
+          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm">
+            Lot: PIN102612-GRY
+          </span>
+
         </div>
-      </section>
 
-      {/* QUALITY */}
-      <section className="px-6 md:px-10 pb-10">
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-7 grid grid-cols-1 md:grid-cols-4 gap-6">
-          {[
-            [
-              FlaskConical,
-              "Research Use Only",
-              "Strictly for laboratory research.",
-            ],
+      </div>
 
-            [
-              ShieldCheck,
-              "Testing Pending",
-              "Independent analytical testing has not yet been completed.",
-            ],
+      <div className="md:text-right">
 
-            [
-              ClipboardCheck,
-              "Batch Documentation",
-              "Batch-specific analytical documentation will be added when available.",
-            ],
+        <p className="text-4xl font-black text-[#A5D8FF]">
+          99.70%
+        </p>
 
-            [
-              ShieldCheck,
-              "Research Material",
-              "Produced for laboratory research applications only.",
-            ],
-          ].map(
-            ([Icon, title, text]: any) => (
-              <div
-                key={title}
-                className="flex gap-4"
-              >
-                <Icon
-                  className="text-[#A5D8FF]"
-                  size={28}
-                />
+        <p className="uppercase tracking-widest text-white/40 text-xs mt-1">
+          HPLC-UV Purity
+        </p>
 
-                <div>
-                  <h3 className="text-white uppercase tracking-widest font-bold text-xs">
-                    {title}
-                  </h3>
+        <a
+          href="/images/coas/pinealon12-9-26.webp"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex mt-3 rounded-full border border-blue-400/20 bg-blue-400/10 px-5 py-2.5 text-blue-300 text-sm font-semibold hover:bg-blue-400/20 transition-all"
+        >
+          View Full COA
+        </a>
 
-                  <p className="text-white/50 text-sm mt-1">
-                    {text}
-                  </p>
-                </div>
-              </div>
-            )
-          )}
+      </div>
+
+    </div>
+
+    {/* PREVIOUS COA DROPDOWN */}
+
+    <div className="mt-6 border-t border-white/10 pt-5">
+
+      <details className="group">
+
+        <summary className="w-full cursor-pointer list-none rounded-full border border-white/10 bg-white/[0.04] py-3 px-5 text-center text-xs uppercase tracking-widest text-white/80 hover:border-blue-400/50 hover:bg-white/[0.07] transition-all [&::-webkit-details-marker]:hidden">
+
+          <span className="group-open:hidden">
+            View Previous COAs
+          </span>
+
+          <span className="hidden group-open:inline">
+            Hide Previous COAs
+          </span>
+
+        </summary>
+
+        <p className="text-white/50 text-sm text-center mt-5">
+          No previous Pinealon certificates of analysis
+          are currently available.
+        </p>
+
+      </details>
+
+    </div>
+
+  </div>
+
+</section>
+
+{/* =====================================================
+    QUALITY
+===================================================== */}
+
+<section className="px-6 md:px-10 pb-10">
+
+  <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-7 grid grid-cols-1 md:grid-cols-4 gap-6">
+
+    {[
+      [
+        FlaskConical,
+        "Research Use Only",
+        "Strictly for laboratory research.",
+      ],
+      [
+        ShieldCheck,
+        "Third-Party Tested",
+        "Independent lab verified when available.",
+      ],
+      [
+        ClipboardCheck,
+        "Batch Documented",
+        "Documentation available for verified lots.",
+      ],
+      [
+        ShieldCheck,
+        "Analytical Purity",
+        "Purity reported in lot-specific analytical documentation.",
+      ],
+    ].map(([Icon, title, text]: any) => (
+
+      <div key={title} className="flex gap-4">
+
+        <Icon
+          className="text-[#A5D8FF]"
+          size={28}
+        />
+
+        <div>
+
+          <h3 className="text-white uppercase tracking-widest font-bold text-xs">
+            {title}
+          </h3>
+
+          <p className="text-white/50 text-sm mt-1">
+            {text}
+          </p>
+
         </div>
-      </section>
+
+      </div>
+
+    ))}
+
+  </div>
+
+</section>
 
       {/* RESEARCH PROFILE */}
       <section className="px-6 md:px-10 pb-14">

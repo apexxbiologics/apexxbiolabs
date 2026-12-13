@@ -859,38 +859,42 @@ export default function MicPage() {
     </h2>
 
     <p className="text-white/65 leading-relaxed max-w-4xl mb-7">
-      MIC Lipo-C + B-12 is a multi-component liquid research
+      MIC Lipo-C + B-12 is a multi-component research
       formulation combining amino acids, vitamin derivatives,
       and metabolically relevant compounds. Its constituent
       compounds are of interest in laboratory research
       involving lipid metabolism, cellular energy pathways,
-      methylation, and cofactor-dependent biochemical processes.
+      methylation reactions, and cofactor-dependent
+      biochemical processes.
     </p>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-6">
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
 
       {[
         [
           "Classification",
-          "Multi-component research formulation.",
+          "Multi-component amino acid and vitamin research formulation.",
         ],
         [
           "Composition",
-          "Amino acids, choline, inositol, carnitine, and B vitamins.",
+          "Arginine, methionine, inositol, choline, carnitine, and vitamins B5, B6, and B12.",
         ],
         [
           "Research Focus",
-          "Cellular metabolism, methylation, and biochemical pathways.",
+          "Lipid metabolism, cellular energy pathways, methylation, and biochemical reactions.",
         ],
         [
           "Product Format",
-          "Liquid laboratory research formulation.",
+          "Liquid formulation intended for laboratory research and analytical applications.",
         ],
       ].map(([title, text]) => (
 
-        <div key={title}>
+        <div
+          key={title}
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+        >
 
-          <h3 className="text-[#A5D8FF] uppercase tracking-widest text-xs font-bold mb-2">
+          <h3 className="text-white font-bold mb-2">
             {title}
           </h3>
 

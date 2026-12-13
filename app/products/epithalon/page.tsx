@@ -719,7 +719,7 @@ export default function EpithalonPage() {
         </p>
 
         <a
-          href="/images/coas/epithalon12-9-26.webp"
+          href="/images/coas/epithalon12-9-26.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex mt-3 rounded-full border border-blue-400/20 bg-blue-400/10 px-5 py-2.5 text-blue-300 text-sm font-semibold hover:bg-blue-400/20 transition-all"

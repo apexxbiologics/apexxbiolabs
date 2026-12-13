@@ -424,7 +424,7 @@ export default function COAsPage() {
   date: "December 9, 2026",
   content:
     "Arginine: 2.41 mg/mL / Inositol: 5.75 mg/mL / Choline: 4.82 mg/mL / Carnitine: 5.52 mg/mL / Pyridoxine (B6): 2.35 mg/mL / Methionine: 2.75 mg/mL / Dexpanthenol (B5): 3.13 mg/mL / Cyanocobalamin (B12): 0.12 mg/mL",
-  coa: "/images/coas/mic12-9-26.webp",
+  coa: "/images/coas/mic12-9-26.pdf",
 },
 {
   name: "KLOW 80mg",

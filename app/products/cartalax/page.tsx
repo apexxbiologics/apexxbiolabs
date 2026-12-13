@@ -36,7 +36,6 @@ export default function CartalaxPage() {
   const [databaseProductId, setDatabaseProductId] =
     useState<string | null>(null);
   const [flashSale, setFlashSale] = useState<FlashSale | null>(null);
-  const [showPreviousCoa, setShowPreviousCoa] = useState(false);
   const [quantityDiscounts, setQuantityDiscounts] =
     useState<QuantityDiscountTier[]>([]);
 
@@ -50,13 +49,6 @@ export default function CartalaxPage() {
     image: "/images/cartalaxblue.png",
     path: "/products/cartalax",
   };
-
-  // =========================================================
-  // CERTIFICATES OF ANALYSIS
-  // =========================================================
-
-  // No certificate has been released for Cartalax yet.
-  const coaStatus = "Pending";
 
   // =========================================================
   // INVENTORY & FLASH SALE
@@ -451,7 +443,7 @@ export default function CartalaxPage() {
               </div>
 
               <p className="text-white/60 leading-relaxed mb-5">
-                Cartalax is a lyophilized peptide for laboratory research with 20mg total nominal content per vial. Analytical documentation is pending.
+                Cartalax is a lyophilized peptide for laboratory research with 20mg total nominal content per vial. 
               </p>
 
               {/* PRODUCT BADGES */}
@@ -647,221 +639,267 @@ export default function CartalaxPage() {
                 </a>
               </div>
 
-              <p className="block text-center mt-4 text-xs uppercase tracking-widest text-[#A5D8FF]">
-                Certificate of Analysis · {coaStatus}
-              </p>
+<a
+  href="/images/coas/cartalax12-9-26.pdf"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="block text-center mt-4 text-xs uppercase tracking-widest text-[#A5D8FF] hover:text-white transition-all"
+>
+  View Certificate of Analysis →
+</a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          CERTIFICATE OF ANALYSIS
-          LATEST + PREVIOUS HISTORY
-          MATCHING SEMAX DESIGN
-      ===================================================== */}
+{/* =====================================================
+    CERTIFICATE OF ANALYSIS
+===================================================== */}
 
-      <section className="px-6 md:px-10 pb-12">
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
+<section className="px-6 md:px-10 pb-12">
 
-          {/* =================================================
-              Cartalax COA — PENDING
-          ================================================= */}
+  <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-6">
 
-          <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
-            <div>
-              <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
-                Analytical Documentation
-              </p>
+    {/* LATEST COA */}
 
-              <h3 className="text-2xl font-black text-white mb-4">
-                Latest Certificate of Analysis
-              </h3>
+    <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
 
-              <p className="text-white/55 text-sm leading-relaxed mb-4">
-                The Cartalax certificate of analysis is pending. Purity,
-                identity, and measured content have not been
-                independently verified in an available report.
-              </p>
+      <div>
 
-              <p className="uppercase tracking-widest text-white/45 text-xs mb-3">
-                Nominal Composition · Not Analytical Results
-              </p>
+        <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
+          Freedom Diagnostics
+        </p>
 
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "20mg Total Nominal Content",
-                ].map((component) => (
-                  <span
-                    key={component}
-                    className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold"
-                  >
-                    {component}
-                  </span>
-                ))}
-              </div>
-            </div>
+        <h3 className="text-2xl font-black text-white mb-4">
+          Latest Certificate of Analysis
+        </h3>
 
-            <div className="md:text-right">
-              <p className="text-3xl font-black text-[#A5D8FF]">
-                {coaStatus}
-              </p>
-              <p className="uppercase tracking-widest text-white/40 text-xs mt-1">
-                COA Status
-              </p>
-            </div>
-          </div>
+        <div className="flex flex-wrap gap-2">
 
-          {/* =================================================
-              COA HISTORY — EXPANDABLE
-          ================================================= */}
+          <span className="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
+            ✓ Identity Confirmed
+          </span>
 
-          <div className="mt-6 border-t border-white/10 pt-5">
+          <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+            99.76% Purity
+          </span>
 
-            <button
-              type="button"
-              aria-expanded={showPreviousCoa}
-              onClick={() =>
-                setShowPreviousCoa((prev) => !prev)
-              }
-              className="w-full rounded-full border border-white/10 bg-white/[0.04] py-3 text-xs uppercase tracking-widest text-white/80 hover:border-blue-400/50 hover:bg-white/[0.07] transition-all"
-            >
-              {showPreviousCoa
-                ? "Hide Previous COAs"
-                : "View Previous COAs"}
-            </button>
+          <span className="px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#A5D8FF] text-sm font-semibold">
+            23.85 mg Content
+          </span>
 
-            {showPreviousCoa && (
-              <div className="mt-5 space-y-4">
+          <span className="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
+            PCR: Target DNA Not Detected
+          </span>
 
-                {/* ===========================================
-                    PREVIOUS Cartalax COAs
-                =========================================== */}
+          <span className="px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-semibold">
+            Fentanyl Screen: None Detected
+          </span>
 
-                <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
-                  <div className="grid md:grid-cols-[1fr_auto] gap-5 items-center">
-
-                    <div>
-                      <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
-                        Certificate History
-                      </p>
-
-                      <h3 className="text-xl font-black text-white mb-4">
-                        Previous Certificates of Analysis
-                      </h3>
-
-                      <p className="text-white/50 text-sm">
-                        No previous Cartalax certificates are currently available.
-                      </p>
-                    </div>
-
-                  </div>
-                </div>
-
-              </div>
-            )}
-          </div>
+          <span className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm">
+            Lot: CARTX202612-YLW
+          </span>
 
         </div>
-      </section>
 
-      {/* =====================================================
-          QUALITY
-      ===================================================== */}
+      </div>
 
-      <section className="px-6 md:px-10 pb-10">
-        <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-7 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div className="md:text-right">
 
-          {[
-            [
-              FlaskConical,
-              "Research Use Only",
-              "Strictly for laboratory research.",
-            ],
-            [
-              ShieldCheck,
-              "Analytical Testing",
-              "Independent analytical documentation is pending.",
-            ],
-            [
-              ClipboardCheck,
-              "Batch Documentation",
-              "Lot-specific analytical documentation is not yet available.",
-            ],
-            [
-              ShieldCheck,
-              "20mg Nominal Content",
-              "Total nominal content: 20mg per vial. Measured content is not yet documented.",
-            ],
-          ].map(([Icon, title, text]: any) => (
-            <div key={title} className="flex gap-4">
-              <Icon
-                className="text-[#A5D8FF]"
-                size={28}
-              />
+        <p className="text-4xl font-black text-[#A5D8FF]">
+          99.76%
+        </p>
 
-              <div>
-                <h3 className="text-white uppercase tracking-widest font-bold text-xs">
-                  {title}
-                </h3>
+        <p className="uppercase tracking-widest text-white/40 text-xs">
+          Purity
+        </p>
 
-                <p className="text-white/50 text-sm mt-1">
-                  {text}
-                </p>
-              </div>
-            </div>
-          ))}
+        <a
+          href="/images/coas/cartalax12-9-26.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex mt-3 rounded-full border border-blue-400/20 bg-blue-400/10 px-5 py-2.5 text-blue-300 text-sm font-semibold hover:bg-blue-400/20 transition-all"
+        >
+          View Full COA
+        </a>
 
-        </div>
-      </section>
+      </div>
 
-      {/* =====================================================
-          RESEARCH PROFILE
-      ===================================================== */}
+    </div>
 
-      <section className="px-6 md:px-10 pb-14">
-        <div className="max-w-7xl mx-auto rounded-[32px] border border-white/10 bg-white/[0.04] p-8">
+    {/* =================================================
+        PREVIOUS COA DROPDOWN
+    ================================================= */}
 
-          <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-3">
-            Research Profile
+    <div className="mt-6 border-t border-white/10 pt-5">
+
+      <details className="group">
+
+        <summary className="w-full cursor-pointer list-none rounded-full border border-white/10 bg-white/[0.04] py-3 px-5 text-center text-xs uppercase tracking-widest text-white/80 hover:border-blue-400/50 hover:bg-white/[0.07] transition-all [&::-webkit-details-marker]:hidden">
+
+          <span className="group-open:hidden">
+            View Previous COA
+          </span>
+
+          <span className="hidden group-open:inline">
+            Hide Previous COA
+          </span>
+
+        </summary>
+
+        <div className="mt-5 rounded-[24px] border border-white/10 bg-white/[0.03] p-5">
+
+          <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-2">
+            Certificate History
           </p>
 
-          <h2 className="text-3xl font-black text-white mb-4">
-            Cartalax Research Overview
-          </h2>
+          <h3 className="text-xl font-black text-white mb-4">
+            Previous Certificates of Analysis
+          </h3>
 
-          <p className="text-white/65 leading-relaxed max-w-4xl mb-7">
-            Cartalax is labeled as a lyophilized peptide. The total nominal content is 20mg; analytical results are not available.
+          <p className="text-white/50 text-sm">
+            No previous Cartalax certificates are currently available.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-
-            {[
-              ["Nominal Content", "20mg total per vial."],
-              ["Format", "Lyophilized peptide."],
-              ["Documentation", "Certificate of analysis pending."],
-              [
-                "Storage",
-                "Follow the manufacturer's storage instructions. Keep sealed and protected from light until laboratory research use.",
-              ],
-            ].map(([title, text]) => (
-              <div
-                key={title}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-              >
-                <h3 className="text-white font-bold mb-2">
-                  {title}
-                </h3>
-
-                <p className="text-white/55 text-sm leading-relaxed">
-                  {text}
-                </p>
-              </div>
-            ))}
-
-          </div>
         </div>
-      </section>
+
+      </details>
+
+    </div>
+
+  </div>
+
+</section>
+
+{/* =====================================================
+    QUALITY
+===================================================== */}
+
+<section className="px-6 md:px-10 pb-10">
+
+  <div className="max-w-7xl mx-auto rounded-[28px] border border-white/10 bg-white/[0.04] p-7 grid grid-cols-1 md:grid-cols-4 gap-6">
+
+    {[
+      [
+        FlaskConical,
+        "Research Use Only",
+        "Strictly for laboratory research.",
+      ],
+      [
+        ShieldCheck,
+        "Third-Party Tested",
+        "Independent lab verified when available.",
+      ],
+      [
+        ClipboardCheck,
+        "Batch Documented",
+        "Documentation available for verified lots.",
+      ],
+      [
+        ShieldCheck,
+        "Quality Target",
+        "99%+ purity target.",
+      ],
+    ].map(([Icon, title, text]: any) => (
+
+      <div key={title} className="flex gap-4">
+
+        <Icon
+          className="text-[#A5D8FF]"
+          size={28}
+        />
+
+        <div>
+
+          <h3 className="text-white uppercase tracking-widest font-bold text-xs">
+            {title}
+          </h3>
+
+          <p className="text-white/50 text-sm mt-1">
+            {text}
+          </p>
+
+        </div>
+
+      </div>
+
+    ))}
+
+  </div>
+
+</section>
+
+{/* =====================================================
+    RESEARCH PROFILE
+===================================================== */}
+
+<section className="px-6 md:px-10 pb-14">
+
+  <div className="max-w-7xl mx-auto rounded-[32px] border border-white/10 bg-white/[0.04] p-8">
+
+    <p className="uppercase tracking-[0.3em] text-[#A5D8FF] text-xs mb-3">
+      Research Profile
+    </p>
+
+    <h2 className="text-3xl font-black text-white mb-4">
+      Cartalax Research Overview
+    </h2>
+
+    <p className="text-white/65 leading-relaxed max-w-4xl mb-7">
+      Cartalax is a synthetic tripeptide composed of alanine,
+      glutamic acid, and aspartic acid (AED). Classified as a
+      short-chain peptide bioregulator, Cartalax has been
+      investigated in experimental research involving cellular
+      regulation, cartilage-associated cellular processes,
+      connective tissue biology, and gene expression.
+      Its compact molecular structure makes it a subject of
+      interest in peptide biochemistry and cellular signaling
+      research.
+    </p>
+
+    <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+      {[
+        [
+          "Peptide Classification",
+          "Synthetic tripeptide bioregulator consisting of three amino acid residues.",
+        ],
+        [
+          "Molecular Structure",
+          "Alanine–Glutamic Acid–Aspartic Acid (AED).",
+        ],
+        [
+          "Research Focus",
+          "Cellular regulation, cartilage biology, connective tissue, and gene expression.",
+        ],
+        [
+          "Product Format",
+          "Supplied as a lyophilized peptide for controlled laboratory research and analytical applications.",
+        ],
+      ].map(([title, text]) => (
+
+        <div
+          key={title}
+          className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+        >
+
+          <h3 className="text-white font-bold mb-2">
+            {title}
+          </h3>
+
+          <p className="text-white/55 text-sm leading-relaxed">
+            {text}
+          </p>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+</section>
 
       {/* =====================================================
           RELATED RESEARCH

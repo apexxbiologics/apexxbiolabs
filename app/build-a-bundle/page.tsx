@@ -108,9 +108,14 @@ const bundleProductImages: Record<string, string> = {
   "kpv": "/images/kpvblue.png",
   "ghkcu": "/images/ghkcublue.png",
 
-  "tesamorelin": "/images/tesa5blue.png",
-  "tesamorelin5": "/images/tesa5blue.png",
-  "tesamorelin5mg": "/images/tesa5blue.png",
+"tesamorelin5": "/images/tesa5blue.png",
+"tesamorelin5mg": "/images/tesa5blue.png",
+
+"tesamorelin10": "/images/tesa10blue.png",
+"tesamorelin10mg": "/images/tesa10blue.png",
+
+"tesamorelin20": "/images/tesa20blue.png",
+"tesamorelin20mg": "/images/tesa20blue.png",
 
   "cjcipa": "/images/cjcipablue.png",
   "cjcipawithoutdac": "/images/cjcipablue.png",
@@ -158,7 +163,8 @@ const getBundleProductImage = (product: {
   id?: string;
   name?: string;
   slug?: string;
-  image?: string;
+image?: string;
+size?: string;
 }) => {
   const candidates = [
     normalizeProductKey(product.slug),
@@ -170,6 +176,41 @@ const getBundleProductImage = (product: {
   // Check the full normalized product identity first so the 20mg vial
   // does not accidentally fall back to the generic APX-3 10mg image.
   const combinedIdentity = candidates.join(" ");
+
+  // Match Tesamorelin variants before generic image aliases.
+if (combinedIdentity.includes("tesamorelin")) {
+  const size = normalizeProductKey(product.size);
+
+  if (
+    size === "30mg" ||
+    combinedIdentity.includes("tesamorelin30")
+  ) {
+    return "/images/tesa30blue.png";
+  }
+
+  if (
+    size === "20mg" ||
+    combinedIdentity.includes("tesamorelin20")
+  ) {
+    return "/images/tesa20blue.png";
+  }
+
+  if (
+    size === "10mg" ||
+    combinedIdentity.includes("tesamorelin10")
+  ) {
+    return "/images/tesa10blue.png";
+  }
+
+  if (
+    size === "5mg" ||
+    combinedIdentity.includes("tesamorelin5")
+  ) {
+    return "/images/tesa5blue.png";
+  }
+
+  return product.image || "";
+}
 
   if (
     combinedIdentity.includes("apx320mg") ||
@@ -221,7 +262,6 @@ const getBundleProductImage = (product: {
     { matches: ["semax"], image: "/images/semaxblue.png" },
     { matches: ["selank"], image: "/images/selankblue.png" },
     { matches: ["tb500"], image: "/images/tb500blue.png" },
-    { matches: ["tesamorelin5mg", "tesamorelin5", "tesamorelin"], image: "/images/tesa5blue.png" },
     { matches: ["wolverine"], image: "/images/wolverineblue.png" },
   ];
 
@@ -522,6 +562,7 @@ export default function BuildABundlePage() {
   const formatMoney = (amount: number) =>
     Number(amount).toFixed(2);
 
+
   const addBundleToCart = () => {
     if (totalVials < 3) return;
 
@@ -532,12 +573,18 @@ export default function BuildABundlePage() {
     const bundleId = `bundle-${Date.now()}`;
 
     const newBundleItems = bundle.map((item) => {
-      const discountedUnitPrice =
-        item.price * (1 - currentDiscount / 100);
+      const discountedUnitPrice = Number(
+        (item.price * (1 - currentDiscount / 100)).toFixed(2)
+      );
 
       return {
         id: item.id,
+        databaseProductId: item.id,
+
         name: item.name,
+        slug: item.slug,
+        size: item.size,
+        category: item.category,
 
         price: discountedUnitPrice,
         basePrice: item.price,
@@ -577,6 +624,7 @@ export default function BuildABundlePage() {
 
     setAddedToCart(true);
   };
+
 
   return (
     <main className="min-h-screen bg-[#081526] text-white">

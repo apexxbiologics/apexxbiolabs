@@ -607,6 +607,7 @@ export default function BuildABundlePage() {
         bundleDiscountedUnitPrice: discountedUnitPrice,
       };
     });
+    
 
     const updatedCart = [
       ...existingCart,

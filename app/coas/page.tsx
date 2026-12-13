@@ -192,11 +192,17 @@ export default function COAsPage() {
       content: "114.96 mg",
       coa: "/images/coas/ghkcucoa7-10-26.pdf",
     },
-    {
-      name: "Pinealon 10mg",
-      batch: "Pending",
-      status: "Awaiting Testing",
-    },
+  {
+  name: "Pinealon 10mg",
+  batch: "PIN102612-GRY",
+  status: "Verified",
+  laboratory: "Freedom Diagnostics",
+  report: "2612073238",
+  date: "December 9, 2026",
+  purity: "99.70%",
+  content: "11.12 mg",
+  coa: "/images/coas/pinealon12-9-26.pdf",
+},
 {
   name: "Selank 10mg",
   batch: "T-SEL-0079",
@@ -229,6 +235,28 @@ export default function COAsPage() {
       coa: "/images/coas/semax-10mg-coa.pdf",
     },
   ],
+},
+{
+  name: "Epithalon 10mg",
+  batch: "EPIT102612-BLU",
+  status: "Verified",
+  laboratory: "Freedom Diagnostics",
+  report: "2612073236",
+  date: "December 9, 2026",
+  purity: "99.76%",
+  content: "11.38 mg",
+  coa: "/images/coas/epithalon12-9-26.pdf",
+},
+{
+  name: "Cartalax 20mg",
+  batch: "CARTX202612-YLW",
+  status: "Verified",
+  laboratory: "Freedom Diagnostics",
+  report: "2612073230",
+  date: "December 9, 2026",
+  purity: "99.76%",
+  content: "23.85 mg",
+  coa: "/images/coas/cartalax12-9-26.pdf",
 },
 {
   name: "MOTS-c 10mg",
@@ -352,11 +380,17 @@ export default function COAsPage() {
       content: "15.32 mg",
       coa: "/images/coas/8-16-aod9604-coa.pdf",
     },
-    {
-      name: "PT-141 10mg",
-      batch: "Pending",
-      status: "Awaiting Testing",
-    },
+{
+  name: "PT-141 10mg",
+  batch: "PT102612-PNK",
+  status: "Verified",
+  laboratory: "Freedom Diagnostics",
+  report: "2612073234",
+  date: "December 9, 2026",
+  purity: "99.80%",
+  content: "11.42 mg",
+  coa: "/images/coas/pt14112-9-26.pdf",
+},
 {
   name: "5-Amino-1MQ 50mg",
   batch: "T-5AM-0015",
@@ -380,6 +414,17 @@ export default function COAsPage() {
   purity: "99.73%",
   content: "10.25 mg",
   coa: "/images/coas/9-22-kisspeptin-coa.pdf",
+},
+{
+  name: "MIC (Lipo-C/B12)",
+  batch: "MIC102612-CLR",
+  status: "Verified",
+  laboratory: "Freedom Diagnostics",
+  report: "2612073232",
+  date: "December 9, 2026",
+  content:
+    "Arginine: 2.41 mg/mL / Inositol: 5.75 mg/mL / Choline: 4.82 mg/mL / Carnitine: 5.52 mg/mL / Pyridoxine (B6): 2.35 mg/mL / Methionine: 2.75 mg/mL / Dexpanthenol (B5): 3.13 mg/mL / Cyanocobalamin (B12): 0.12 mg/mL",
+  coa: "/images/coas/mic12-9-26.webp",
 },
 {
   name: "KLOW 80mg",
@@ -509,7 +554,7 @@ export default function COAsPage() {
           </p>
 
           <p className="mt-6 text-xs uppercase tracking-[0.22em] text-white/35">
-            Last Updated November 15, 2026
+            Last Updated December 13, 2026
           </p>
 
           {/* SUMMARY */}

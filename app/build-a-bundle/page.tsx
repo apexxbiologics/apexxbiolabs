@@ -1048,9 +1048,11 @@ export default function BuildABundlePage() {
                           </div>
 
                           <div className="relative z-10 min-w-0 flex-1">
-                            <h3 className="text-sm md:text-[15px] font-bold leading-snug text-white truncate">
-                              {product.name}
-                            </h3>
+<h3 className="text-sm md:text-[15px] font-bold leading-snug text-white truncate">
+  {product.name.toLowerCase().trim() === "glutathione 1500mg"
+    ? "Glutathione"
+    : product.name}
+</h3>
 
                             {product.size && (
                               <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-white/30">

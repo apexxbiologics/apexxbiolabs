@@ -36,52 +36,63 @@ const bundleTiers = [
 ];
 
 const eligibleBundleKeywords = [
-  "apx-3",
-  "apx3",
+  "5-amino-1mq",
+  "5amino1mq",
+  "adamax",
+  "aod-9604",
+  "aod9604",
   "apx-2",
   "apx2",
+  "apx-3",
+  "apx3",
+  "ara-290",
+  "ara290",
+  "b12",
+  "b-12",
   "bpc-157",
   "bpc157",
-  "tb-500",
-  "tb500",
-  "ghk-cu",
-  "ghkcu",
+  "cartalax",
   "cjc",
   "ipamorelin",
   "cjcipa",
   "cjc-ipa",
-  "mots-c",
-  "motsc",
-  "pe-22-28",
-  "pe2228",
-  "pinealon",
-  "selank",
-  "semax",
-  "adamax",
-  "ara-290",
-  "ara290",
-  "nad+",
-  "nad",
-  "aod-9604",
-  "aod9604",
-  "pt-141",
-  "pt141",
-  "5-amino-1mq",
-  "5amino1mq",
+  "epithalon",
+  "ghk-cu",
+  "ghkcu",
+  "glutathione",
   "kisspeptin",
   "kisspeptin-10",
   "kisspeptin10",
-  "tesamorelin",
-  "glutathione",
-  "wolverine",
   "klow",
-  "ss-31",
-  "ss31",
+  "klow-x",
+  "klowx",
+  "kpv",
+  "mic",
+  "lipo-c",
+  "lipoc",
   "mito-x",
   "mitox",
+  "mito-x2",
+  "mitox2",
+  "mots-c",
+  "motsc",
+  "nad+",
+  "nad",
   "neuro-x",
   "neurox",
-  "kpv",
+  "pe-22-28",
+  "pe2228",
+  "pinealon",
+  "pt-141",
+  "pt141",
+  "selank",
+  "semax",
+  "ss-31",
+  "ss31",
+  "tb-500",
+  "tb500",
+  "tesamorelin",
+  "wolverine",
 ];
 
 
@@ -152,6 +163,23 @@ const bundleProductImages: Record<string, string> = {
   "pe2228": "/images/pe2228blue.png",
   "kisspeptin10": "/images/kisspeptin10blue.png",
   "pt141": "/images/pt141blue.png",
+    "b12": "/images/b12blue.png",
+
+  "cartalax": "/images/cartalaxblue.png",
+  "cartalax20": "/images/cartalaxblue.png",
+  "cartalax20mg": "/images/cartalaxblue.png",
+
+  "epithalon": "/images/epithalonblue.png",
+  "epithalon10": "/images/epithalonblue.png",
+  "epithalon10mg": "/images/epithalonblue.png",
+
+  "mic": "/images/micblue.png",
+  "lipoc": "/images/micblue.png",
+  "miclipoc": "/images/micblue.png",
+
+  "klowx": "/images/klowxblue.png",
+
+  "mitox2": "/images/mitox2blue.png",
 };
 
 const normalizeProductKey = (value?: string) =>
@@ -176,6 +204,35 @@ size?: string;
   // Check the full normalized product identity first so the 20mg vial
   // does not accidentally fall back to the generic APX-3 10mg image.
   const combinedIdentity = candidates.join(" ");
+
+    // Match new products before generic product aliases.
+
+  if (combinedIdentity.includes("mitox2")) {
+    return "/images/mitox2blue.png";
+  }
+
+  if (combinedIdentity.includes("klowx")) {
+    return "/images/klowxblue.png";
+  }
+
+  if (combinedIdentity.includes("cartalax")) {
+    return "/images/cartalaxblue.png";
+  }
+
+  if (combinedIdentity.includes("epithalon")) {
+    return "/images/epithalonblue.png";
+  }
+
+  if (
+    combinedIdentity.includes("mic") ||
+    combinedIdentity.includes("lipoc")
+  ) {
+    return "/images/micblue.png";
+  }
+
+  if (combinedIdentity.includes("b12")) {
+    return "/images/b12blue.png";
+  }
 
   // Match Tesamorelin variants before generic image aliases.
 if (combinedIdentity.includes("tesamorelin")) {
